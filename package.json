@@ -1,0 +1,21 @@
+{
+  "name": "seguros-la-plataforma",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/",
+    "ci": "npm run build && npm test"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "node-html-parser": "9.0.7"
+  }
+}

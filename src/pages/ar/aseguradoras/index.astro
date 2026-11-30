@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { organizaciones } from '../../../lib/datos.mjs';
+
+const orgs = organizaciones('ar');
+---
+<Base
+  titulo="Aseguradoras de Argentina | seguros.la"
+  descripcion="Listado de aseguradoras que operan en Argentina, con su forma jurídica y sus dominios oficiales."
+>
+  <h1>Aseguradoras de Argentina</h1>
+  <p>Organizaciones del directorio, ordenadas por nombre legal.</p>
+  <ul>
+    {orgs.map((o) => (
+      <li><a href={`/ar/aseguradoras/${o.slug}/`}>{o.legal_name}</a> ({o.legal_form})</li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,4 @@
+# No se bloquea el rastreo: las páginas usan noindex y Google tiene que poder
+# leerlo (03 §8.1, C-03). E8 no está autorizado.
+User-agent: *
+Allow: /

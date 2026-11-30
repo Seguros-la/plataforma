@@ -1,0 +1,11 @@
+{
+  "id": "01JD0000000000000000000002",
+  "slug": "mutual-ejemplo-sur",
+  "legal_name": "Mutual de Seguros Ejemplo Sur",
+  "trade_names": [],
+  "jurisdictions": ["AR"],
+  "official_domains": ["sur.example.org"],
+  "legal_form": "Mutual",
+  "status": "activa",
+  "synthetic": true
+}
