@@ -1,0 +1,37 @@
+---
+// Plantilla base. Todo el contenido está en el HTML inicial; no hay JS de cliente.
+import { SITIO, INDEXABLE } from '../lib/sitio.mjs';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+// Canonical absoluto, HTTPS y autorreferencial (03 §8.2).
+const canonical = new URL(Astro.url.pathname, SITIO).href;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical} />
+    {!INDEXABLE && <meta name="robots" content="noindex, follow" />}
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Principal">
+        <a href="/">seguros.la</a> · <a href="/ar/aseguradoras/">Aseguradoras de Argentina</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>Versión de desarrollo con datos sintéticos. No es información sobre organizaciones reales.</p>
+    </footer>
+  </body>
+</html>

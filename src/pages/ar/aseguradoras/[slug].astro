@@ -1,0 +1,38 @@
+---
+// Perfil de organización. Ficha sólo por plantilla, sin prosa libre (ADR-006).
+import Base from '../../../layouts/Base.astro';
+import { organizaciones } from '../../../lib/datos.mjs';
+
+export function getStaticPaths() {
+  return organizaciones('ar').map((org) => ({ params: { slug: org.slug }, props: { org } }));
+}
+
+const { org } = Astro.props;
+const estado = org.status === 'activa' ? 'Activa' : 'Inactiva';
+---
+<Base
+  titulo={`${org.legal_name} | Aseguradoras de Argentina | seguros.la`}
+  descripcion={`Ficha de ${org.legal_name}: forma jurídica, estado y dominios oficiales.`}
+>
+  <nav aria-label="Ruta">
+    <a href="/">Inicio</a> › <a href="/ar/aseguradoras/">Aseguradoras de Argentina</a> › {org.legal_name}
+  </nav>
+  <h1>{org.legal_name}</h1>
+  <dl>
+    {org.trade_names.length > 0 && (
+      <>
+        <dt>Nombres comerciales</dt>
+        <dd>{org.trade_names.join(', ')}</dd>
+      </>
+    )}
+    <dt>Forma jurídica</dt>
+    <dd>{org.legal_form}</dd>
+    <dt>Estado</dt>
+    <dd>{estado}</dd>
+    <dt>Jurisdicción</dt>
+    <dd>{org.jurisdictions.join(', ')}</dd>
+    <dt>Dominios oficiales</dt>
+    <dd>{org.official_domains.length > 0 ? org.official_domains.join(', ') : 'Sin dominio oficial registrado'}</dd>
+  </dl>
+  <p><a href="/ar/aseguradoras/">Volver al directorio de aseguradoras</a></p>
+</Base>

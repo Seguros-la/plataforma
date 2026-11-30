@@ -1,0 +1,11 @@
+{
+  "id": "01JD0000000000000000000001",
+  "slug": "aseguradora-ejemplo-norte",
+  "legal_name": "Aseguradora Ejemplo Norte S.A.",
+  "trade_names": ["Ejemplo Norte"],
+  "jurisdictions": ["AR"],
+  "official_domains": ["norte.example.org"],
+  "legal_form": "Sociedad anónima",
+  "status": "activa",
+  "synthetic": true
+}
